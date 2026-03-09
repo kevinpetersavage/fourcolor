@@ -8,7 +8,7 @@ Set SsrOldRewriteGoalsOrder.  (* change Set to Unset when porting the file, then
 (******************************************************************************)
 (*   Reducibility check for parts, that is, testing that every 2-neighborhood *)
 (* that matches the part contains the embedding of teh kernel of one of the   *)
-(* 633 reducible configurations. We use a zipper structure to navigate parts  *)
+(* 635 reducible configurations. We use a zipper structure to navigate parts  *)
 (* when searching for a reducible configuration. Once we detect a match for   *)
 (* the top arity range values, we walk the config quiz again to look for a    *)
 (* match for the other values (most of the time, though, the match spans only *)
@@ -977,7 +977,7 @@ Fixpoint red_qzt_leaf (qtl : quiz_tree) : bool :=
   if qtl is QztLeaf q1 q2 q3 qtl' then
     if fitqzp zp3 q3 then
       if fitqzp zp2 q2 then
-        if fitqzp zp1 q1 then 
+        if fitqzp zp1 q1 then
           [&& red_popqzp zp1 q1, red_popqzp zp2 q2 & red_popqzp zp3 q3]
         else red_qzt_leaf qtl'
       else red_qzt_leaf qtl'
@@ -999,9 +999,9 @@ elim: qtl fit'qtl => //= q1 q2 q3 qtl IHq; rewrite orbC.
 case fit_x: (qzt_fitl x qtl) => //; rewrite (contraFF IHq) {fit_x}//.
 case/and4P=> fit_q3 fit_q2 fit_q1 /and3P[red_q1 red_q2 red_q3].
 apply/and3P; split.
-- by have [<- //|zp1nt] := fitqzp_proper fit_q1; rewrite -fit_zp1 ?fitqzp_fit. 
-- by have [<- //|zp2nt] := fitqzp_proper fit_q2; rewrite -fit_zp2 ?fitqzp_fit. 
-- by have [<- //|zp3nt] := fitqzp_proper fit_q3; rewrite -fit_zp3 ?fitqzp_fit. 
+- by have [<- //|zp1nt] := fitqzp_proper fit_q1; rewrite -fit_zp1 ?fitqzp_fit.
+- by have [<- //|zp2nt] := fitqzp_proper fit_q2; rewrite -fit_zp2 ?fitqzp_fit.
+- by have [<- //|zp3nt] := fitqzp_proper fit_q3; rewrite -fit_zp3 ?fitqzp_fit.
 Qed.
 
 End RedQztLeaf.
@@ -1181,7 +1181,7 @@ case Dpr: pr @s => //= [[]//= h p|h f1 p|h f1 f2 p|h f1 f2 f3 p] Ds;
   by rewrite !Dne !arity_face.
 - case: ifP => [/red_qzt_leaf_fit[] | _].
     case/qzt_getr_fit=> Ef1 <- /qzt_getr_fit[Eh <- _] /(_ (y 3))IHhf1.
-    apply/andP=> -[red_f1 red_h]; case: IHhf1 => // [_|_|]; rewrite /zpfit. 
+    apply/andP=> -[red_f1 red_h]; case: IHhf1 => // [_|_|]; rewrite /zpfit.
     + by rewrite Ezp1 /qstepR /zmove De2 /= Dnf (canLR faceK Es) Dnf Dne.
     + by rewrite Ezp /qstepR /zmove faceK Dnf Dn2.
     apply: redpart_no_qzt_fitl; first by rewrite /= !arity_face -(eqP Ds).
@@ -1190,7 +1190,7 @@ case Dpr: pr @s => //= [[]//= h p|h f1 p|h f1 f2 p|h f1 f2 f3 p] Ds;
     by rewrite /zmove Dn2 arity_face Dnf.
   case: ifP => // /red_qzt_leaf_fit[].
   case/qzt_getr_fit=> Ehr <- /qzt_getr_fit[Ef1 <- _] /(_ (y 4))IHf1hr.
-  apply/andP=> -[red_hr red_f1]; case: IHf1hr => // [_|_|]; rewrite /zpfit. 
+  apply/andP=> -[red_hr red_f1]; case: IHf1hr => // [_|_|]; rewrite /zpfit.
   + by rewrite Ezp1 /qstepR /zmove Dnf {1}Es Dnf -Dn2 Dnf.
   + by rewrite Ezp1 /qstepR /zmove Dnf faceK Dnf.
   apply: redpart_no_qzt_fitl => //=; first by rewrite /= !arity_face -(eqP Ds).

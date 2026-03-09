@@ -34,7 +34,7 @@ Set SsrOldRewriteGoalsOrder.  (* change Set to Unset when porting the file, then
 (*                    has radius > 2, bad ring or kernel face arities, or     *)
 (*                    encouters an unhandled case.                            *)
 (*  --> We check dynamically that cfquiz cf returns a quiz stisfying isQuizr  *)
-(* for each of the 633 configuration programs we use. We show here that this  *)
+(* for each of the 635 configuration programs we use. We show here that this  *)
 (* guarantess that cfquiz cf is valid for cfring cf at some dart in cfmap cf, *)
 (* and that cfring cf embeddable with a kernel that has radius at most 2.     *)
 (*  large_qarity a == the qarity value corresponding to a+2.                  *)
@@ -369,7 +369,7 @@ elim: cp2 => [|s cp2 IHcp] in cp2ok (cp1) cp1ok (qs) * => [[] | rqs_ok qsR].
       exists u; rewrite // Dqs /= !(fband_cons, fband_cat).
       by have [_ /mapP[[] _ ->] ->] := hasP rFu; rewrite ?orbT.
     apply/imageP => [] [x _ Du]; case/hasP: rFu; exists u => //.
-    by rewrite {}Du map_f //; case: x. 
+    by rewrite {}Du map_f //; case: x.
   have Eqz: fband (walkqz (h false) qz) =i fband (rqs_walk qs (map h r)).
     move=> u; rewrite /qz Dqs /= /qstepR -!hE.
     by rewrite !(fband_cons, fband_cat) orbF; do !bool_congr.

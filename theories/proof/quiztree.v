@@ -28,7 +28,7 @@ Set SsrOldRewriteGoalsOrder.  (* change Set to Unset when porting the file, then
 (* structure.                                                                 *)
 (*  Definitions:                                                              *)
 (*    quiz_tree == type for the tree storing cfquiz that test for the         *)
-(*                 occurrence of any of the 633 reducible configurations in   *)
+(*                 occurrence of any of the 635 reducible configurations in   *)
 (*                 the configurations database, or their rotation and/or      *)
 (*                 reflection variants.                                       *)
 (* cfquiz_tree cfs == the quiz_tree testing for all configurations in cfs.    *)
